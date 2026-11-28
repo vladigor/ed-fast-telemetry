@@ -36,15 +36,26 @@ For custom locations, launch with `--journal-directory "C:\YourJournalFolder"` a
 
 If you experience game jitter while this app is running, you could try placing the game's screenshot folder on a RAM disk. This may reduce storage-related delays, but it is not guaranteed to fix jitter. RAM-disk contents are temporary and can be lost when the computer shuts down, so save any screenshots you want to keep elsewhere.
 
-One Windows RAM-disk utility is [aim-toolkit](https://sourceforge.net/projects/aim-toolkit/). Install and configure a RAM disk with a stable drive letter (for example, `R:`) and enough space for screenshots; `32 MB` is only an example and may not be sufficient for every setup. Create a folder on it, such as `R:\EDScreenshots`.
+One Windows RAM-disk utility is [aim-toolkit](https://sourceforge.net/projects/aim-toolkit/). Install and configure a RAM disk with a stable drive letter (for example, `R:`) and enough space for screenshots; I use `128 MB` which is probably overkill. Create a folder on it, such as `R:\EDScreenshots`.
 
-Before changing the folder, close Elite Dangerous and this app, and keep a backup of your existing screenshots. Rename the game's existing screenshot folder (for example, `Elite Dangerous` to `Elite Dangerous - backup`), then open Command Prompt as Administrator and create a directory link from the game's usual screenshot path to the RAM disk:
+Before changing the folder, close Elite Dangerous and this app, and keep a backup of your existing screenshots. Rename the game's existing screenshot folder (for example, `Elite Dangerous` to `Elite Dangerous - backup`), 
+
+Next open Command Prompt as Administrator and create a directory link from the game's usual screenshot path to the RAM disk:
 
 ```cmd
 mklink /D "%USERPROFILE%\Pictures\Frontier Developments\Elite Dangerous" "R:\EDScreenshots"
 ```
 
 If your Pictures folder is redirected (for example, into OneDrive) or you use a custom screenshot location, replace the first path with the actual screenshot-folder path. Start the RAM disk before the game so the linked destination exists. Copy any screenshots you want to keep off the RAM disk before shutdown.
+
+Finally, an annoyance is that the ramdisk loses its folder whenever you reboot the computer.
+So I have a .bat file that I run either when windows starts or when starting elite to remake the folder.
+
+```cmd
+@echo off
+if not exist "R:\EDScreenshots" mkdir "R:\EDScreenshots"
+```
+
 
 ## Publishing positions
 

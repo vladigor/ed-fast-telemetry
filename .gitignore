@@ -10,3 +10,4 @@ build/
 dist/
 RELEASING.md
 tools/generate_readme_screenshots.py
+vladigor_powershell_build_script.txt
